@@ -53,7 +53,7 @@ func PackBits(coeffs []uint64, bits int) []byte {
 	out := make([]byte, (len(coeffs)*bits+7)/8)
 	bitpos := 0
 	for _, c := range coeffs {
-		for b := 0; b < bits; b++ {
+		for b := range bits {
 			if (c>>uint(b))&1 == 1 {
 				out[bitpos>>3] |= 1 << uint(bitpos&7)
 			}
@@ -77,9 +77,9 @@ func UnpackBits(data []byte, n, bits int) []uint64 {
 	}
 	out := make([]uint64, n)
 	bitpos := 0
-	for i := 0; i < n; i++ {
+	for i := range n {
 		var v uint64
-		for b := 0; b < bits; b++ {
+		for b := range bits {
 			byteIdx := bitpos >> 3
 			if byteIdx < len(data) && (data[byteIdx]>>uint(bitpos&7))&1 == 1 {
 				v |= 1 << uint(b)
@@ -113,7 +113,7 @@ func ReadVector[T any](r io.Reader, max uint32, dec func(io.Reader) (T, error)) 
 		return nil, fmt.Errorf("%w: declared %d, max %d", ErrFrameTooLarge, n, max)
 	}
 	out := make([]T, 0, n)
-	for i := uint32(0); i < n; i++ {
+	for i := range n {
 		v, err := dec(r)
 		if err != nil {
 			return nil, fmt.Errorf("mlwe/codec: decode element %d/%d: %w", i, n, err)

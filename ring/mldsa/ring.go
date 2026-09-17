@@ -101,7 +101,7 @@ func toInternal(p mlwe.Poly) poly {
 // dst must have N coefficients (every dst here is either a caller poly
 // from NewPoly or one allocated by NewPoly inside this package).
 func writeBack(src *poly, dst mlwe.Poly) {
-	for i := 0; i < mldsaN; i++ {
+	for i := range mldsaN {
 		dst.Coeffs[i] = uint64(src[i])
 	}
 }
@@ -198,7 +198,7 @@ func (r *Ring) InfNorm(p mlwe.Poly) uint64 {
 func (r *Ring) Power2Round(p mlwe.Poly) (r0, r1 mlwe.Poly) {
 	c := toInternal(p)
 	var p0, p1 poly
-	for i := 0; i < mldsaN; i++ {
+	for i := range mldsaN {
 		a0plusQ, a1 := power2round(c[i])
 		// a0plusQ = q + a0 in (q-2^12, q+2^12]; reduce to [0,q).
 		v := a0plusQ
@@ -218,7 +218,7 @@ func (r *Ring) Power2Round(p mlwe.Poly) (r0, r1 mlwe.Poly) {
 func (r *Ring) Decompose(p mlwe.Poly) (low, high mlwe.Poly) {
 	c := toInternal(p)
 	var lo, hi poly
-	for i := 0; i < mldsaN; i++ {
+	for i := range mldsaN {
 		a0plusQ, a1 := decompose(modQ(c[i]), r.gamma2)
 		v := a0plusQ
 		v -= mldsaQ
@@ -236,7 +236,7 @@ func (r *Ring) Decompose(p mlwe.Poly) (low, high mlwe.Poly) {
 func (r *Ring) HighBits(p mlwe.Poly) mlwe.Poly {
 	c := toInternal(p)
 	var hi poly
-	for i := 0; i < mldsaN; i++ {
+	for i := range mldsaN {
 		hi[i] = highBitsCoeff(modQ(c[i]), r.gamma2)
 	}
 	out := r.NewPoly()
@@ -250,7 +250,7 @@ func (r *Ring) UseHint(hint, rp mlwe.Poly) mlwe.Poly {
 	ch := toInternal(hint)
 	cr := toInternal(rp)
 	var out poly
-	for i := 0; i < mldsaN; i++ {
+	for i := range mldsaN {
 		out[i] = useHint(ch[i]&1, modQ(cr[i]), r.gamma2)
 	}
 	res := r.NewPoly()

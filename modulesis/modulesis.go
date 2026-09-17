@@ -36,16 +36,16 @@ func MatVec(r mlwe.Ring, a mlwe.PolyMat, x mlwe.PolyVec) mlwe.PolyVec {
 	}
 	// Pre-transform the vector once.
 	xhat := make(mlwe.PolyVec, l)
-	for j := 0; j < l; j++ {
+	for j := range l {
 		xhat[j] = x[j].Clone()
 		r.NTT(xhat[j])
 	}
 	out := make(mlwe.PolyVec, k)
 	tmp := r.NewPoly()
 	ahat := r.NewPoly()
-	for i := 0; i < k; i++ {
+	for i := range k {
 		acc := r.NewPoly() // zero
-		for j := 0; j < l; j++ {
+		for j := range l {
 			copy(ahat.Coeffs, a[i][j].Coeffs)
 			r.NTT(ahat)
 			r.MulNTT(tmp, ahat, xhat[j])

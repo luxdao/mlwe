@@ -94,28 +94,28 @@ func decompose(a uint32, gamma2 uint32) (a0plusQ, a1 uint32) {
 
 // reduceLe2Q normalizes all coefficients of p to < 2q in place.
 func (p *poly) reduceLe2Q() {
-	for i := 0; i < mldsaN; i++ {
+	for i := range mldsaN {
 		p[i] = reduceLe2Q(p[i])
 	}
 }
 
 // normalize reduces each coefficient to [0, q).
 func (p *poly) normalize() {
-	for i := 0; i < mldsaN; i++ {
+	for i := range mldsaN {
 		p[i] = modQ(p[i])
 	}
 }
 
 // add sets p = a + b (per-coefficient, no reduction).
 func (p *poly) add(a, b *poly) {
-	for i := 0; i < mldsaN; i++ {
+	for i := range mldsaN {
 		p[i] = a[i] + b[i]
 	}
 }
 
 // sub sets p = a - b mod 2q assuming coefficients of b are < 2q.
 func (p *poly) sub(a, b *poly) {
-	for i := 0; i < mldsaN; i++ {
+	for i := range mldsaN {
 		p[i] = a[i] + (2*mldsaQ - b[i])
 	}
 }
@@ -123,7 +123,7 @@ func (p *poly) sub(a, b *poly) {
 // mulHat sets p = a * b pointwise (NTT-domain Montgomery mul). Assumes
 // a[i]*b[i] < 2^32 * q.
 func (p *poly) mulHat(a, b *poly) {
-	for i := 0; i < mldsaN; i++ {
+	for i := range mldsaN {
 		p[i] = montReduceLe2Q(uint64(a[i]) * uint64(b[i]))
 	}
 }
@@ -245,7 +245,7 @@ func (p *poly) invNTT() {
 			}
 		}
 	}
-	for j := 0; j < mldsaN; j++ {
+	for j := range mldsaN {
 		p[j] = montReduceLe2Q(mldsaROver256 * uint64(p[j]))
 	}
 }

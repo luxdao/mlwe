@@ -58,7 +58,7 @@ func Split(secret []uint64, t int, evalPoints []uint64, f Field, rand io.Reader)
 	}
 	for d := 1; d < t; d++ {
 		coeffs[d] = make([]uint64, slots)
-		for k := 0; k < slots; k++ {
+		for k := range slots {
 			c, err := readFieldElement(rand, f)
 			if err != nil {
 				return nil, err
@@ -70,7 +70,7 @@ func Split(secret []uint64, t int, evalPoints []uint64, f Field, rand io.Reader)
 	shares := make([]Share, n)
 	for i, x := range evalPoints {
 		y := make([]uint64, slots)
-		for k := 0; k < slots; k++ {
+		for k := range slots {
 			// Horner: ((c_{t-1} * x + c_{t-2}) * x + ...) + c_0.
 			acc := coeffs[t-1][k]
 			for d := t - 2; d >= 0; d-- {
@@ -105,7 +105,7 @@ func Reconstruct(shares []Share, f Field) ([]uint64, error) {
 		return nil, err
 	}
 	out := make([]uint64, slots)
-	for k := 0; k < slots; k++ {
+	for k := range slots {
 		var acc uint64
 		for i := range shares {
 			acc = f.Add(acc, f.Mul(lambda[i], shares[i].Y[k]))
@@ -130,10 +130,10 @@ func Lagrange(xs []uint64, atX uint64, f Field) ([]uint64, error) {
 	}
 	t := len(xs)
 	lambda := make([]uint64, t)
-	for i := 0; i < t; i++ {
+	for i := range t {
 		num := uint64(1)
 		den := uint64(1)
-		for j := 0; j < t; j++ {
+		for j := range t {
 			if i == j {
 				continue
 			}

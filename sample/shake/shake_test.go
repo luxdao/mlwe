@@ -269,7 +269,7 @@ func TestSampleInBall_Structure(t *testing.T) {
 // path inside the sampler that a single seed rarely reaches.
 func TestSampleInBall_Stress(t *testing.T) {
 	prof := mldsa.Profile87 // largest tau = 60
-	for s := 0; s < 4096; s++ {
+	for s := range 4096 {
 		seed := []byte{byte(s), byte(s >> 8), 0xA5}
 		c := shake.SampleInBall(prof, seed)
 		w := 0

@@ -27,8 +27,8 @@ func randPoly(r mlwe.Ring, rng *rand.Rand) mlwe.Poly {
 func schoolbookMul(a, b []uint64) []uint64 {
 	n := len(a)
 	acc := make([]int64, n)
-	for i := 0; i < n; i++ {
-		for j := 0; j < n; j++ {
+	for i := range n {
+		for j := range n {
 			prod := int64(a[i]) * int64(b[j]) % int64(q)
 			if k := i + j; k < n {
 				acc[k] = (acc[k] + prod) % int64(q)
@@ -53,20 +53,20 @@ func TestMatVec_VsSchoolbook(t *testing.T) {
 	rng := rand.New(rand.NewSource(1))
 	const K, L = 8, 7
 	a := make(mlwe.PolyMat, K)
-	for i := 0; i < K; i++ {
+	for i := range K {
 		a[i] = make(mlwe.PolyVec, L)
-		for j := 0; j < L; j++ {
+		for j := range L {
 			a[i][j] = randPoly(r, rng)
 		}
 	}
 	x := make(mlwe.PolyVec, L)
-	for j := 0; j < L; j++ {
+	for j := range L {
 		x[j] = randPoly(r, rng)
 	}
 	got := modulesis.MatVec(r, a, x)
-	for i := 0; i < K; i++ {
+	for i := range K {
 		want := make([]uint64, r.N())
-		for j := 0; j < L; j++ {
+		for j := range L {
 			term := schoolbookMul(a[i][j].Coeffs, x[j].Coeffs)
 			for c := range want {
 				want[c] = (want[c] + term[c]) % q

@@ -131,7 +131,7 @@ func TestReconstruct_AnyQuorum(t *testing.T) {
 			t.Fatalf("p=%d Split: %v", f.Modulus(), err)
 		}
 		// All C(5,3) = 10 quorums.
-		for i := 0; i < n; i++ {
+		for i := range n {
 			for j := i + 1; j < n; j++ {
 				for k := j + 1; k < n; k++ {
 					q := []Share{shares[i], shares[j], shares[k]}
@@ -339,7 +339,7 @@ func TestMulmod_BigIntCrossCheck(t *testing.T) {
 			}
 		}
 		rng := mrand.New(mrand.NewSource(int64(p) ^ 0x5DEECE66D))
-		for i := 0; i < 20000; i++ {
+		for range 20000 {
 			a, b := rng.Uint64()%p, rng.Uint64()%p
 			got, exp := mulmod(a, b, p), ref(a, b)
 			if got != exp {

@@ -1,6 +1,6 @@
 module github.com/luxfi/mlwe
 
-go 1.26.4
+go 1.27.1
 
 require golang.org/x/crypto v0.49.0
 
