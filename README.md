@@ -2,6 +2,8 @@
 
 # mlwe — shared Module-LWE base for Lux post-quantum signatures
 
+[![Open in Hanzo](https://hanzo.app/badges/open-in-hanzo.svg)](https://hanzo.app/dev/open?repo=github.com/luxfi/mlwe&ref=main&action=open) [![Edit with Hanzo](https://hanzo.app/badges/edit-with-hanzo.svg)](https://hanzo.app/dev/open?repo=github.com/luxfi/mlwe&ref=main&action=edit)
+
 `github.com/luxfi/mlwe` is the common cryptographic substrate beneath the
 Lux post-quantum signature schemes. Pulsar (FIPS 204 / ML-DSA, the 23-bit
 ring `q = 8 380 417`) and Corona (Ringtail/Raccoon, the 48-bit ring
