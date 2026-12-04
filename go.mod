@@ -1,4 +1,4 @@
-module github.com/luxfi/mlwe
+module lux.network/mlwe
 
 go 1.27.1
 

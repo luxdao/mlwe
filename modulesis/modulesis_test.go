@@ -8,9 +8,9 @@ import (
 	"math/rand"
 	"testing"
 
-	"github.com/luxfi/mlwe"
-	"github.com/luxfi/mlwe/modulesis"
-	"github.com/luxfi/mlwe/ring/mldsa"
+	"lux.network/mlwe"
+	"lux.network/mlwe/modulesis"
+	"lux.network/mlwe/ring/mldsa"
 )
 
 const q = 8380417

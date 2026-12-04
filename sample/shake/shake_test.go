@@ -10,9 +10,9 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/luxfi/mlwe"
-	"github.com/luxfi/mlwe/ring/mldsa"
-	"github.com/luxfi/mlwe/sample/shake"
+	"lux.network/mlwe"
+	"lux.network/mlwe/ring/mldsa"
+	"lux.network/mlwe/sample/shake"
 	"golang.org/x/crypto/sha3"
 )
 

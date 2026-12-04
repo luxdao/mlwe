@@ -25,7 +25,7 @@ import (
 	"encoding/binary"
 	"math/bits"
 
-	"github.com/luxfi/mlwe"
+	"lux.network/mlwe"
 	"golang.org/x/crypto/sha3"
 )
 

@@ -33,7 +33,7 @@ import (
 	"math/rand"
 	"testing"
 
-	"github.com/luxfi/mlwe"
+	"lux.network/mlwe"
 )
 
 // sinkU64 absorbs scalar results so the compiler cannot elide the

@@ -21,9 +21,9 @@ package shake_test
 import (
 	"testing"
 
-	"github.com/luxfi/mlwe"
-	"github.com/luxfi/mlwe/ring/mldsa"
-	"github.com/luxfi/mlwe/sample/shake"
+	"lux.network/mlwe"
+	"lux.network/mlwe/ring/mldsa"
+	"lux.network/mlwe/sample/shake"
 )
 
 var benchProfiles = []mlwe.Profile{mldsa.Profile44, mldsa.Profile65, mldsa.Profile87}

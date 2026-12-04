@@ -19,7 +19,7 @@ package modulesis
 import (
 	"math/big"
 
-	"github.com/luxfi/mlwe"
+	"lux.network/mlwe"
 )
 
 // MatVec returns A*x over R_q for a coefficient-domain matrix A (K rows

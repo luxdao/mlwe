@@ -8,7 +8,7 @@ import (
 	"math/rand"
 	"testing"
 
-	"github.com/luxfi/mlwe"
+	"lux.network/mlwe"
 )
 
 const q = mldsaQ

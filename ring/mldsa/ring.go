@@ -6,9 +6,9 @@ package mldsa
 import (
 	"errors"
 
-	"github.com/luxfi/mlwe"
-	"github.com/luxfi/mlwe/codec"
-	"github.com/luxfi/mlwe/modulesis"
+	"lux.network/mlwe"
+	"lux.network/mlwe/codec"
+	"lux.network/mlwe/modulesis"
 )
 
 // FIPS 204 parameter profiles. N and Q are fixed; the modes differ in
